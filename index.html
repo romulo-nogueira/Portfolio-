@@ -6,54 +6,182 @@
     <title>Portifólio</title>
     <link rel="stylesheet" href="src/style/style.css" />
     <script type="module" src="src/script/script.js" defer></script>
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
   </head>
   <body>
     <header class="header-container grid-container">
       <div class="logo">
-        <img src="src/assetes/image/logoSF3.png" alt="" />
-        <h2>Romulo Nogueira</h2>
+        <img src="src/assetes/image/logoSF3.png" alt="Logo Romulo Nogueira" />
+        <div class="logo-text">
+          <h2>Romulo Nogueira</h2>
+          <span>Front-End Developer</span>
+        </div>
       </div>
+
       <nav class="header-navegacao">
         <ul>
-          <li><a href="">Inicio</a></li>
-          <li><a href="">Projetos</a></li>
-          <li><a href="">Experiencia</a></li>
-          <li><a href="">Contatos</a></li>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#experiencia">Experiencia</a></li>
+          <li><a href="#contato">Contatos</a></li>
         </ul>
       </nav>
+
+      <button class="mobile-menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Alternar tema">🌙</button>
+      <button id="download-cv" class="cta-btn" type="button">Baixar CV</button>
     </header>
-    <main class="container-main grid-container">
-      <div class="container-main-apresentacao">
-        <div class="container-main-text">
-          <img src="src/assetes/image/image-main/saudacao.png" alt="" />
-          <h2>Romulo Nogueira</h2>
-          <p>Front-End developer</p>
+    <main id="inicio" class="container-main grid-container">
+      <div class="hero">
+        <div class="hero-text">
+          <span>Desenvolvedor Front-End</span>
+          <h1>Construindo experiências digitais elegantes e funcionais.</h1>
+          <p>Sou Romulo Nogueira e transformo ideias em sites modernos e responsivos, com foco em usabilidade e performance.</p>
+
+          <div class="hero-actions">
+            <a class="btn-primary" href="#repositorios">Ver Projetos</a>
+            <button class="btn-secondary" id="botao-zap" type="button">Fale comigo</button>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>12+</strong>
+              <span>Projetos entregues</span>
+            </div>
+            <div class="stat">
+              <strong>3</strong>
+              <span>Anos de experiência</span>
+            </div>
+            <div class="stat">
+              <strong>8</strong>
+              <span>Clientes satisfeitos</span>
+            </div>
+          </div>
+
+          <div class="hero-social">
+            <a href=""><img src="src/assetes/image/image-main/linkedin.png" alt="LinkedIn" /></a>
+            <a href=""><img src="src/assetes/image/image-main/instagram (1).png" alt="Instagram" /></a>
+            <a href=""><img src="src/assetes/image/image-main/github (1).png" alt="GitHub" /></a>
+            <a href=""><img src="src/assetes/image/image-main/gmail (2).png" alt="E-mail" /></a>
+          </div>
         </div>
 
-        <div class="container-main-apresentacao-redes">
-          <a href="">
-            <img src="src/assetes/image/image-main/linkedin.png" alt="" />
-          </a>
-          <a href="">
-            <img src="src/assetes/image/image-main/instagram (1).png" alt="" />
-          </a>
-          <a href="">
-            <img src="src/assetes/image/image-main/github (1).png" alt="" />
-          </a>
-          <a href="">
-            <img src="src/assetes/image/image-main/gmail (2).png" alt="" />
-          </a>
+        <div class="hero-avatar">
+          <img src="src/assetes/image/image-main/AvatarAndIcons.svg" alt="Avatar de Romulo Nogueira" />
         </div>
       </div>
 
-      <div class="container-main-avatar">
-        <img src="src/assetes/image/image-main/AvatarAndIcons.svg" alt="" />
-      </div>
-      <div class="curriculo">
-        <a href="">Baixar CV</a>
-
-        <button id="botao-zap"> <img src="src/assetes/image/image-main/icons8-whatsapp-48.png" alt="">Converse Comigo</button>
+      <div class="hero-card-group">
+        <article class="hero-card">
+          <h3>Design profissional</h3>
+          <p>Layouts com estética moderna e foco na comunicação da sua marca.</p>
+        </article>
+        <article class="hero-card">
+          <h3>Desenvolvimento responsivo</h3>
+          <p>Experiência fluida em desktop, tablet e celular.</p>
+        </article>
+        <article class="hero-card">
+          <h3>Entrega rápida</h3>
+          <p>Projetos organizados, com código limpo e qualidade desde a primeira entrega.</p>
+        </article>
       </div>
     </main>
+
+
+    <!-- INICIO DA SECTION DE PROJETOS FRONT-END -->
+    <!-- <section id="projetos" class="container-projetos grid-container">
+      <div class="projetos">
+        <h2>Projetos Front-End</h2>
+
+        <div class="cards-projetos">
+          
+        </div>
+        <div class="cards-projetos">
+          
+        </div>
+        <div class="cards-projetos">
+          
+        </div>
+        <div class="cards-projetos">
+          
+        </div>
+      </div>
+    </section> -->
+
+    <!-- FIM DA SECTION DE PROJETOS FRONT-END -->
+
+    <section id="repositorios" class="container-repositorios grid-container">
+      <div class="repositorios">
+        <h2>Repositórios</h2>
+        <div class="cards-repositorios">
+          <article class="card-repositorio">
+            <h3>Meu Portfolio</h3>
+            <p>Site institucional em HTML, CSS e JavaScript.</p>
+            <a href="#">Ver no GitHub</a>
+          </article>
+          <article class="card-repositorio">
+            <h3>App de Tarefas</h3>
+            <p>Gerenciador de tarefas com interface responsiva.</p>
+            <a href="#">Ver no GitHub</a>
+          </article>
+          <article class="card-repositorio">
+            <h3>Landing Page</h3>
+            <p>Layout moderno para apresentação de serviços.</p>
+            <a href="#">Ver no GitHub</a>
+          </article>
+          <article class="card-repositorio">
+            <h3>Projeto Pessoal</h3>
+            <p>Estrutura inicial para projetos front-end.</p>
+            <a href="#">Ver no GitHub</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer" id="contato">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <img src="src/assetes/image/logoSF3.png" alt="Logo Romulo Nogueira" />
+          <div>
+            <h3>Romulo Nogueira</h3>
+            <p>Desenvolvedor Front-End dedicado a criar interfaces elegantes, rápidas e de alto impacto.</p>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <div class="footer-menu">
+            <h4>Links úteis</h4>
+            <ul>
+              <li><a href="#inicio">Início</a></li>
+              <li><a href="#projetos">Projetos</a></li>
+              <li><a href="#repositorios">Repositórios</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-contact">
+            <h4>Contato</h4>
+            <p>Email: <a href="mailto:contato@romulonogueira.com">contato@romulonogueira.com</a></p>
+            <p>WhatsApp: <a href="https://wa.me/5598982759806" target="_blank">+55 98 98275-9806</a></p>
+            <p>Localização: São Luís, MA</p>
+          </div>
+        </div>
+
+        <div class="footer-social">
+          <a href="#" aria-label="LinkedIn">LinkedIn</a>
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="GitHub">GitHub</a>
+        </div>
+      </div>
+
+      <div class="footer-base">
+        <p>Feito com cuidado, design moderno e foco em resultados reais.</p>
+        <p>&copy; 2026 Romulo Nogueira. Todos os direitos reservados.</p>
+      </div>
+    </footer>
   </body>
 </html>

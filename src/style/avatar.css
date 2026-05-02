@@ -1,0 +1,53 @@
+.hero-avatar{
+    width: 100%;
+    max-width: 520px;
+    border-radius: 32px;
+    overflow: hidden;
+    background: var(--surface-strong);
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    perspective: 1000px;
+    animation: avatarFloat 8s ease-in-out infinite;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.hero-avatar:hover{
+    box-shadow: 0 40px 110px rgba(91, 69, 215, 0.25);
+    transform: translateY(-4px);
+}
+
+.hero-avatar img{
+    width: 100%;
+    height: auto;
+    max-width: 400px;
+    object-fit: contain;
+    border-radius: 16px;
+    animation: avatarGlow 4s ease-in-out infinite;
+    transition: transform 0.2s ease, filter 0.2s ease;
+    transform-style: preserve-3d;
+}
+
+.hero-avatar:hover img{
+    filter: drop-shadow(0 0 20px rgba(123, 74, 226, 0.35));
+}
+
+@keyframes avatarFloat {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes avatarGlow {
+    0%, 100% {
+        filter: drop-shadow(0 0 10px rgba(123, 74, 226, 0.2));
+    }
+    50% {
+        filter: drop-shadow(0 0 20px rgba(123, 74, 226, 0.4));
+    }
+}
