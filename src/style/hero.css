@@ -1,0 +1,101 @@
+.hero{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    width: 100%;
+    max-width: 1420px;
+    margin: 0 auto;
+}
+
+.hero-text{
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    max-width: 620px;
+}
+
+.hero-text span{
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+}
+
+.hero-text h1{
+    font-family: "Playfair Display SC", serif;
+    font-size: clamp(3rem, 4vw, 5rem);
+    line-height: 0.95;
+    color: var(--text);
+    margin: 0;
+}
+
+.hero-text p{
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    max-width: 580px;
+}
+
+.hero-actions{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 12px;
+}
+
+.hero-stats{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 28px;
+    margin-top: 20px;
+}
+
+.stat{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stat strong{
+    font-size: 2rem;
+    color: var(--accent);
+}
+
+.stat span{
+    color: var(--text-soft);
+    font-size: 0.95rem;
+}
+
+.hero-social{
+    display: flex;
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.hero-social img{
+    width: 2rem;
+    height: 2rem;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    opacity: 0.8;
+    object-fit: contain;
+}
+
+.hero-social img:hover{
+    transform: translateY(-3px);
+    opacity: 1;
+}
+
+/* Ajustes específicos para cada rede social com cores mais suaves */
+.hero-social a:nth-child(1) img { /* LinkedIn */
+    filter: brightness(0.8) contrast(1.2);
+}
+
+.hero-social a:nth-child(2) img { /* Instagram */
+    filter: brightness(0.8) contrast(1.2);
+}
+
+.hero-social a:nth-child(3) img { /* GitHub */
+    filter: brightness(0.8) contrast(1.2);
+}
