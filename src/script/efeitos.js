@@ -11,10 +11,8 @@ const PROFUNDIDADE = {
 function initParalaxe() {
   const hero = document.querySelector('.hero')
   const texto = document.querySelector('.hero-text')
-  const faixa = document.querySelector('.tecnologias')
-  const lista = faixa?.querySelector('ul')
   const camadas = [...document.querySelectorAll('.avatar .camada')]
-  if (!hero || !texto || !lista) return
+  if (!hero || !texto) return
 
   const telaLarga = window.matchMedia('(min-width: 761px)')
   const alvo = { x: 0, y: 0, rolagem: window.scrollY }
@@ -32,15 +30,6 @@ function initParalaxe() {
       })
       texto.style.transform = telaLarga.matches ? `translateY(${rolagem * 0.1}px)` : ''
       texto.style.opacity = telaLarga.matches ? Math.max(0, 1 - rolagem / 620) : ''
-    }
-
-    // A lista de tecnologias corre na horizontal enquanto atravessa a tela
-    const altura = window.innerHeight
-    const topo = faixa.offsetTop - rolagem
-    const progresso = (altura - topo) / (altura + faixa.offsetHeight)
-    const sobra = lista.scrollWidth - faixa.clientWidth
-    if (progresso > -0.1 && progresso < 1.1) {
-      lista.style.transform = `translateX(${-sobra * Math.min(1, Math.max(0, progresso))}px)`
     }
   }
 
@@ -81,6 +70,19 @@ function initParalaxe() {
   desenhar()
 }
 
+// Repete a lista para o ciclo não mostrar espaço vazio, mesmo em telas largas
+function initEsteira() {
+  const faixa = document.querySelector('.tecnologias')
+  const lista = faixa?.querySelector('ul')
+  if (!lista) return
+
+  for (let i = 0; i < 2; i++) {
+    const copia = lista.cloneNode(true)
+    copia.setAttribute('aria-hidden', 'true')
+    faixa.append(copia)
+  }
+}
+
 function initEntradas() {
   const observador = new IntersectionObserver(entradas => {
     entradas.forEach(entrada => {
@@ -114,5 +116,6 @@ export default function initEfeitos() {
   // Quem pede menos movimento no sistema vê a página parada
   if (!document.documentElement.classList.contains('com-efeitos')) return
   initParalaxe()
+  initEsteira()
   initEntradas()
 }

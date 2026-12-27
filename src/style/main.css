@@ -85,7 +85,7 @@
   color: var(--text-muted);
 }
 
-/* Tecnologias: a rolagem move a lista na horizontal */
+/* Tecnologias: a lista corre sozinha, em ciclo contínuo */
 .tecnologias {
   overflow: hidden;
   padding-block: 40px;
@@ -102,15 +102,29 @@
   font-weight: 700;
 }
 
+.com-efeitos .tecnologias {
+  display: flex;
+}
+
 .com-efeitos .tecnologias ul {
+  flex: none;
   flex-wrap: nowrap;
   gap: 0.6em;
-  width: max-content;
-  padding-inline: 20px;
+  padding-inline: 0 0.6em;
   font-size: clamp(3.25rem, 9vw, 8rem);
   line-height: 1.1;
   letter-spacing: -0.04em;
-  will-change: transform;
+  animation: esteira 40s linear infinite;
+}
+
+.com-efeitos .tecnologias:hover ul {
+  animation-play-state: paused;
+}
+
+@keyframes esteira {
+  to {
+    transform: translateX(-100%);
+  }
 }
 
 .tecnologias li:nth-child(even) {
