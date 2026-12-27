@@ -27,9 +27,6 @@
 .logo img {
   width: 40px;
   height: 40px;
-  padding: 4px;
-  border-radius: var(--radius);
-  background: var(--accent);
 }
 
 .header-navegacao,
