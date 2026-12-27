@@ -1,4 +1,5 @@
-function initCopiarEmail() {
+// Copia o e-mail do botão e avisa na tela e no leitor de tela
+export default function iniciarCopiarEmail() {
   const botao = document.getElementById('copiar-email')
   const aviso = document.getElementById('aviso-email')
   if (!botao || !aviso) return
@@ -10,7 +11,7 @@ function initCopiarEmail() {
   botao.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(email)
-    } catch (erro) {
+    } catch {
       // Sem acesso à área de transferência, abre o programa de e-mail
       window.location.href = `mailto:${email}`
       return
@@ -25,5 +26,3 @@ function initCopiarEmail() {
     }, 2500)
   })
 }
-
-export default initCopiarEmail

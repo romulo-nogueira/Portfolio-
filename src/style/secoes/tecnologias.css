@@ -1,0 +1,41 @@
+/* Tecnologias: a lista corre sozinha, em ciclo contínuo */
+.tecnologias {
+  overflow: hidden;
+  padding-block: 40px;
+  border-top: 1px solid var(--border);
+}
+
+.tecnologias ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  padding-inline: max(20px, (100% - 1120px) / 2);
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.com-efeitos .tecnologias {
+  display: flex;
+}
+
+.com-efeitos .tecnologias ul {
+  flex: none;
+  flex-wrap: nowrap;
+  gap: 0.6em;
+  padding-inline: 0 0.6em;
+  font-size: clamp(3.25rem, 9vw, 8rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  animation: esteira 40s linear infinite;
+}
+
+@keyframes esteira {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.tecnologias li:nth-child(even) {
+  color: var(--accent-text);
+}

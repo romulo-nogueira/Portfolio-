@@ -1,0 +1,24 @@
+.avatar {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+  overflow: visible;
+}
+
+.av-circulo { fill: url(#av-luz); }
+.av-luz-1 { stop-color: var(--av-luz-1); }
+.av-luz-2 { stop-color: var(--av-luz-2); }
+.av-camisa { fill: var(--av-camisa); }
+.av-icone { fill: var(--av-icone); }
+
+.av-selo {
+  fill: var(--av-selo);
+  stroke: var(--border-strong);
+}
+
+@media (max-width: 900px) {
+  .avatar {
+    max-width: 360px;
+  }
+}

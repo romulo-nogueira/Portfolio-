@@ -1,0 +1,24 @@
+/* Painel com borda, usado nos projetos e nos contatos */
+.painel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-painel);
+  background: var(--card);
+  isolation: isolate;
+}
+
+/* Luz que segue o mouse; a posição vem de luz-do-mouse.js */
+.painel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(480px circle at var(--luz-x, 0) var(--luz-y, 0), var(--luz), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.painel:hover::before {
+  opacity: 1;
+}

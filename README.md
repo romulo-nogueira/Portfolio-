@@ -19,22 +19,20 @@ Aqui você encontra desde a parte técnica até um pouco do meu estilo criativo.
 ## 📂 Estrutura do Projeto
 
 ```bash
+index.html              # Página única
 src/
-├── assets/        # Imagens e ícones usados no projeto
-│   ├── img/       # Fotos e imagens do portfólio
-│   └── icons/     # Ícones e logos
-│
-├── script/        # Scripts JavaScript
-│   ├── main.js    # Arquivo principal de interações
-│   └── utils.js   # Funções auxiliares
-│
-├── style/         # Estilos CSS
-│   ├── base.css   # Estilos globais
-│   ├── layout.css # Grid, flexbox, containers
-│   └── theme.css  # Cores e temas
-│
-└── index.html     # Página principal
-````
+├── assets/             # Currículo e imagens dos projetos
+├── script/
+│   ├── main.js         # Liga cada função
+│   ├── menu.js         # Menu do celular
+│   ├── copiar-email.js # Botão de copiar o e-mail
+│   └── efeitos/        # Um arquivo por efeito (avatar, esteira, trilho...)
+└── style/
+    ├── base/           # Variáveis, reset e utilitários
+    ├── componentes/    # Botões, ícones, links e painéis
+    ├── secoes/         # Um arquivo por seção da página
+    └── efeitos/        # Animações de entrada
+```
 
 ## 🛠️ Funcionalidades
 

@@ -1,0 +1,90 @@
+.repositorios {
+  padding-block: 88px;
+}
+
+.repositorios-intro {
+  max-width: 52ch;
+  margin-top: 12px;
+  color: var(--text-muted);
+}
+
+.projetos {
+  display: grid;
+  gap: 32px;
+  margin-block: 40px 48px;
+}
+
+.projeto {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+}
+
+.projeto-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 40px;
+}
+
+.projeto h3 {
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.125rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.projeto-texto p {
+  margin-top: 16px;
+  color: var(--text-muted);
+}
+
+.projeto-texto .projeto-tecnologias {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.projeto-link {
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.projeto img {
+  align-self: end;
+  width: 100%;
+  margin-top: 40px;
+  border-top: 1px solid var(--border-strong);
+  border-left: 1px solid var(--border-strong);
+  border-top-left-radius: 12px;
+}
+
+/* Os painéis se empilham na rolagem quando cabem inteiros na tela */
+@media (min-width: 901px) and (min-height: 660px) {
+  .com-efeitos .projeto {
+    position: sticky;
+    top: calc(96px + var(--ordem, 0) * 14px);
+  }
+
+  .projeto:nth-child(2) { --ordem: 1; }
+  .projeto:nth-child(3) { --ordem: 2; }
+  .projeto:nth-child(4) { --ordem: 3; }
+}
+
+@media (max-width: 900px) {
+  .projeto {
+    grid-template-columns: 1fr;
+  }
+
+  .projeto-texto {
+    padding: 28px 24px 0;
+  }
+
+  .projeto img {
+    width: calc(100% - 24px);
+    margin: 28px 0 0 24px;
+  }
+}
+
+@media (max-width: 760px) {
+  .repositorios {
+    padding-block: 56px;
+  }
+}

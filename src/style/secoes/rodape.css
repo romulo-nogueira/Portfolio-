@@ -1,0 +1,147 @@
+.site-footer {
+  border-top: 1px solid var(--border);
+}
+
+.footer-chamada {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px 48px;
+  padding-top: 104px;
+}
+
+.footer-chamada h2 {
+  font-size: clamp(2.5rem, 1.2rem + 4.8vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.footer-chamada > div > p {
+  margin-top: 20px;
+  font-size: 1.125rem;
+  color: var(--text-muted);
+  text-wrap: balance;
+}
+
+.footer-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+#copiar-email {
+  min-width: 166px;
+}
+
+.footer-contatos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding-block: 56px 88px;
+}
+
+.contato {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px;
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.contato svg {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 40px;
+  transition: color 0.2s ease, transform 0.3s var(--curva);
+}
+
+.contato-nome {
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.contato-detalhe {
+  margin-top: 2px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.contato:hover {
+  border-color: var(--accent-text);
+}
+
+.contato:hover svg {
+  color: var(--accent-text);
+}
+
+.com-efeitos .contato:hover svg {
+  transform: translateY(-4px);
+}
+
+.footer-base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 24px;
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.footer-base a {
+  text-underline-offset: 4px;
+}
+
+.footer-base a:hover {
+  color: var(--accent-text);
+}
+
+@media (max-width: 900px) {
+  .footer-chamada {
+    padding-top: 72px;
+  }
+
+  .footer-contatos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-block: 48px 64px;
+  }
+}
+
+@media (max-width: 560px) {
+  .footer-acoes {
+    width: 100%;
+  }
+
+  .footer-acoes .btn {
+    flex: 1 1 160px;
+  }
+
+  .footer-contatos {
+    gap: 12px;
+  }
+
+  .contato {
+    padding: 18px 16px;
+  }
+
+  .contato svg {
+    margin-bottom: 28px;
+  }
+
+  .contato-detalhe {
+    font-size: 0.8125rem;
+  }
+}
+
+/* Em telas muito estreitas o detalhe não cabe sem quebrar palavras */
+@media (max-width: 374px) {
+  .contato-detalhe {
+    display: none;
+  }
+}
