@@ -15,10 +15,10 @@
 }
 
 .hero h1 {
-  font-size: clamp(2.125rem, 1.4rem + 3vw, 3.375rem);
+  font-size: clamp(2.25rem, 1.3rem + 3.6vw, 4rem);
   font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
 }
 
 .hero-lead {
@@ -35,20 +35,23 @@
   margin-top: 32px;
 }
 
-.hero-avatar {
-  perspective: 900px;
-}
-
-.hero-avatar img {
+.avatar {
+  display: block;
   width: 100%;
-  max-width: 440px;
+  max-width: 480px;
   margin-inline: auto;
-  transition: transform 0.2s ease-out;
+  overflow: visible;
 }
 
-/* Clareia o círculo do SVG para o avatar não sumir no fundo escuro */
-.dark-theme .hero-avatar img {
-  background: radial-gradient(ellipse 39.3% 39.6% at 46.9% 47.6%, #b9a8f5 99%, transparent 100%);
+.av-circulo { fill: url(#av-luz); }
+.av-luz-1 { stop-color: var(--av-luz-1); }
+.av-luz-2 { stop-color: var(--av-luz-2); }
+.av-camisa { fill: var(--av-camisa); }
+.av-icone { fill: var(--av-icone); }
+
+.av-selo {
+  fill: var(--av-selo);
+  stroke: var(--border-strong);
 }
 
 .hero-stats {
@@ -82,6 +85,38 @@
   color: var(--text-muted);
 }
 
+/* Tecnologias: a rolagem move a lista na horizontal */
+.tecnologias {
+  overflow: hidden;
+  padding-block: 40px;
+  border-top: 1px solid var(--border);
+}
+
+.tecnologias ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  padding-inline: max(20px, (100% - 1120px) / 2);
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.com-efeitos .tecnologias ul {
+  flex-wrap: nowrap;
+  gap: 0.6em;
+  width: max-content;
+  padding-inline: 20px;
+  font-size: clamp(3.25rem, 9vw, 8rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  will-change: transform;
+}
+
+.tecnologias li:nth-child(even) {
+  color: var(--accent-text);
+}
+
 /* Como eu trabalho */
 .faixa {
   background: var(--bg-alt);
@@ -95,11 +130,22 @@
   padding-block: 80px;
 }
 
+.secao-dividida h2 {
+  position: sticky;
+  top: 112px;
+  align-self: start;
+}
+
+.pilares h3 {
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.625rem);
+  letter-spacing: -0.015em;
+}
+
 .pilares article {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
   gap: 8px 32px;
-  padding-block: 24px;
+  padding-block: 40px;
   border-top: 1px solid var(--border);
 }
 
@@ -135,7 +181,25 @@
   padding: 28px;
   border: 1px solid var(--border);
   border-radius: 12px;
+  background: var(--card);
+  overflow: hidden;
+  isolation: isolate;
   transition: border-color 0.15s ease;
+}
+
+/* Luz que segue o mouse dentro do card */
+.card-repositorio::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(360px circle at var(--luz-x, 50%) var(--luz-y, 0px), var(--luz), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card-repositorio:hover::before {
+  opacity: 1;
 }
 
 .card-repositorio:hover {
@@ -183,6 +247,12 @@
   padding-block: 72px 56px;
 }
 
+.footer-chamada h2 {
+  font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
 .footer-chamada p {
   margin-top: 8px;
   color: var(--text-muted);
@@ -213,7 +283,42 @@
   color: var(--text-muted);
 }
 
+/* Entradas: só existem quando o JavaScript e os efeitos estão ativos */
+.entrada {
+  opacity: 0;
+  transform: translateY(32px);
+}
+
+.entrada.visivel {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.15s ease;
+}
+
+.card-repositorio.visivel:nth-child(even) {
+  transition-delay: 0.08s, 0.08s, 0s;
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+.com-efeitos .hero-text > * {
+  animation: subir 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.com-efeitos .hero-text > :nth-child(2) { animation-delay: 0.07s; }
+.com-efeitos .hero-text > :nth-child(3) { animation-delay: 0.16s; }
+.com-efeitos .hero-text > :nth-child(4) { animation-delay: 0.24s; }
+
 @media (max-width: 900px) {
+  .secao-dividida h2 {
+    position: static;
+  }
+
   .hero {
     column-gap: 40px;
   }
@@ -239,8 +344,8 @@
     padding-block: 40px 48px;
   }
 
-  .hero-avatar img {
-    max-width: 300px;
+  .avatar {
+    max-width: 310px;
   }
 
   .secao-dividida,
@@ -273,6 +378,7 @@
   }
 
   .pilares article {
+    padding-block: 28px;
     grid-template-columns: 1fr;
   }
 
