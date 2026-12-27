@@ -11,7 +11,11 @@
   --border: #1f1f24;
   --border-strong: #3a3a42;
   --luz: rgba(124, 98, 245, 0.22);
-  --av-camisa: #2b2b35;
+  --av-luz-1: #8f74ff;
+  --av-luz-2: #3a1fb0;
+  --av-camisa: #1b1b22;
+  --av-selo: #16161c;
+  --av-icone: #a896ff;
   --font-title: "Schibsted Grotesk", "Inter", sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
   --radius: 8px;

@@ -1,7 +1,11 @@
 // Quanto cada camada do avatar anda: [com o mouse, com a rolagem]
 const PROFUNDIDADE = {
-  corpo: [5, 0.03],
-  rosto: [7, 0]
+  fundo: [-8, 0.12],
+  corpo: [6, 0.03],
+  rosto: [9, 0],
+  'selo-ts': [26, -0.22],
+  'selo-react': [18, -0.12],
+  'selo-figma': [34, -0.3]
 }
 
 function initParalaxe() {
@@ -105,7 +109,7 @@ function initEntradas() {
 }
 
 function initLuzDoMouse() {
-  document.querySelectorAll('.projeto, .contato, .hero-painel').forEach(painel => {
+  document.querySelectorAll('.projeto, .contato').forEach(painel => {
     painel.addEventListener('pointermove', evento => {
       const area = painel.getBoundingClientRect()
       painel.style.setProperty('--luz-x', `${evento.clientX - area.left}px`)

@@ -1,14 +1,20 @@
 /* Apresentação */
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
   align-items: center;
   gap: 64px;
   padding-block: 72px 88px;
 }
 
+.hero-role {
+  margin-bottom: 20px;
+  font-weight: 500;
+  color: var(--accent-text);
+}
+
 .hero h1 {
-  font-size: clamp(2.5rem, 1.4rem + 3.7vw, 4.25rem);
+  font-size: clamp(2.5rem, 1.5rem + 3vw, 4rem);
   font-weight: 700;
   line-height: 1.02;
   letter-spacing: -0.04em;
@@ -43,40 +49,23 @@
   color: var(--text);
 }
 
-/* Mesmo painel usado nos projetos e nos contatos */
-.hero-painel {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid var(--border-strong);
-  border-radius: 16px;
-  background: var(--card);
-  isolation: isolate;
-}
-
-.hero-legenda {
-  padding: 24px 24px 0;
-}
-
-.hero-legenda p:first-child {
-  font-family: var(--font-title);
-  font-size: 1.25rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-.hero-legenda p:last-child {
-  margin-top: 2px;
-  font-size: 0.875rem;
-  color: var(--text-muted);
-}
-
 .avatar {
-  width: 90%;
-  margin: 24px auto 0;
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+  overflow: visible;
 }
 
-.av-camisa {
-  fill: var(--av-camisa);
+.av-circulo { fill: url(#av-luz); }
+.av-luz-1 { stop-color: var(--av-luz-1); }
+.av-luz-2 { stop-color: var(--av-luz-2); }
+.av-camisa { fill: var(--av-camisa); }
+.av-icone { fill: var(--av-icone); }
+
+.av-selo {
+  fill: var(--av-selo);
+  stroke: var(--border-strong);
 }
 
 /* Tecnologias: a lista corre sozinha, em ciclo contínuo */
@@ -268,8 +257,7 @@
 
 /* Luz que segue o mouse dentro do painel */
 .projeto::before,
-.contato::before,
-.hero-painel::before {
+.contato::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -280,8 +268,7 @@
 }
 
 .projeto:hover::before,
-.contato:hover::before,
-.hero-painel:hover::before {
+.contato:hover::before {
   opacity: 1;
 }
 
@@ -499,8 +486,9 @@
 .com-efeitos .hero-text > :nth-child(2) { animation-delay: 0.07s; }
 .com-efeitos .hero-text > :nth-child(3) { animation-delay: 0.16s; }
 .com-efeitos .hero-text > :nth-child(4) { animation-delay: 0.24s; }
+.com-efeitos .hero-text > :nth-child(5) { animation-delay: 0.3s; }
 
-.com-efeitos .hero-painel {
+.com-efeitos .hero-avatar {
   animation: subir 0.9s 0.12s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 }
 
@@ -512,7 +500,7 @@
   }
 
   .avatar {
-    width: min(76%, 340px);
+    max-width: 360px;
   }
 
   .projeto {
