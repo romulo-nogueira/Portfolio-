@@ -1,31 +1,25 @@
 /* Apresentação */
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
   align-items: center;
-  column-gap: 72px;
-  row-gap: 56px;
-  padding-block: 72px;
-}
-
-.hero-role {
-  margin-bottom: 16px;
-  font-weight: 500;
-  color: var(--accent-text);
+  gap: 64px;
+  padding-block: 72px 88px;
 }
 
 .hero h1 {
-  font-size: clamp(2.25rem, 1.3rem + 3.6vw, 4rem);
+  font-size: clamp(2.5rem, 1.4rem + 3.7vw, 4.25rem);
   font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
 }
 
 .hero-lead {
-  max-width: 52ch;
+  max-width: 48ch;
   margin-top: 24px;
   font-size: 1.125rem;
   color: var(--text-muted);
+  text-wrap: balance;
 }
 
 .hero-actions {
@@ -35,54 +29,54 @@
   margin-top: 32px;
 }
 
-.avatar {
-  display: block;
-  width: 100%;
-  max-width: 480px;
-  margin-inline: auto;
-  overflow: visible;
-}
-
-.av-circulo { fill: url(#av-luz); }
-.av-luz-1 { stop-color: var(--av-luz-1); }
-.av-luz-2 { stop-color: var(--av-luz-2); }
-.av-camisa { fill: var(--av-camisa); }
-.av-icone { fill: var(--av-icone); }
-
-.av-selo {
-  fill: var(--av-selo);
-  stroke: var(--border-strong);
-}
-
-.hero-stats {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid var(--border);
-  padding-top: 32px;
-}
-
-.stat {
+.hero-numeros {
   display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
-  gap: 4px;
-}
-
-.stat + .stat {
-  padding-left: 32px;
-  border-left: 1px solid var(--border);
-}
-
-.stat dd {
-  font-family: var(--font-title);
-  font-size: 2.25rem;
-  font-weight: 700;
-  line-height: 1.1;
-}
-
-.stat dt {
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 40px;
+  font-size: 0.9375rem;
   color: var(--text-muted);
+}
+
+.hero-numeros strong {
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Mesmo painel usado nos projetos e nos contatos */
+.hero-painel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background: var(--card);
+  isolation: isolate;
+}
+
+.hero-legenda {
+  padding: 24px 24px 0;
+}
+
+.hero-legenda p:first-child {
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.hero-legenda p:last-child {
+  margin-top: 2px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.avatar {
+  width: 90%;
+  margin: 24px auto 0;
+}
+
+.av-camisa {
+  fill: var(--av-camisa);
 }
 
 /* Tecnologias: a lista corre sozinha, em ciclo contínuo */
@@ -274,7 +268,8 @@
 
 /* Luz que segue o mouse dentro do painel */
 .projeto::before,
-.contato::before {
+.contato::before,
+.hero-painel::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -285,7 +280,8 @@
 }
 
 .projeto:hover::before,
-.contato:hover::before {
+.contato:hover::before,
+.hero-painel:hover::before {
   opacity: 1;
 }
 
@@ -504,7 +500,21 @@
 .com-efeitos .hero-text > :nth-child(3) { animation-delay: 0.16s; }
 .com-efeitos .hero-text > :nth-child(4) { animation-delay: 0.24s; }
 
+.com-efeitos .hero-painel {
+  animation: subir 0.9s 0.12s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
 @media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    padding-block: 48px 64px;
+  }
+
+  .avatar {
+    width: min(76%, 340px);
+  }
+
   .projeto {
     grid-template-columns: 1fr;
   }
@@ -531,10 +541,6 @@
     position: static;
   }
 
-  .hero {
-    column-gap: 40px;
-  }
-
   .secao-dividida {
     grid-template-columns: 1fr;
     gap: 32px;
@@ -542,16 +548,6 @@
 }
 
 @media (max-width: 760px) {
-  .hero {
-    grid-template-columns: 1fr;
-    row-gap: 40px;
-    padding-block: 40px 48px;
-  }
-
-  .avatar {
-    max-width: 310px;
-  }
-
   .secao-dividida,
   .repositorios {
     padding-block: 56px;
@@ -561,19 +557,6 @@
 @media (max-width: 560px) {
   .hero-actions .btn {
     flex: 1 1 140px;
-  }
-
-  .stat + .stat {
-    padding-left: 14px;
-  }
-
-  .stat dd {
-    font-size: 1.75rem;
-  }
-
-  .stat dt {
-    font-size: 0.875rem;
-    line-height: 1.4;
   }
 
   .etapas {

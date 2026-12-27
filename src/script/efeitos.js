@@ -1,22 +1,16 @@
 // Quanto cada camada do avatar anda: [com o mouse, com a rolagem]
 const PROFUNDIDADE = {
-  fundo: [-8, 0.12],
-  corpo: [6, 0.03],
-  rosto: [9, 0],
-  'selo-ts': [26, -0.22],
-  'selo-react': [18, -0.12],
-  'selo-figma': [34, -0.3]
+  corpo: [5, 0.03],
+  rosto: [7, 0]
 }
 
 function initParalaxe() {
   const hero = document.querySelector('.hero')
-  const texto = document.querySelector('.hero-text')
   const camadas = [...document.querySelectorAll('.avatar .camada')]
   const trilho = document.querySelector('.etapas')
   const etapas = [...document.querySelectorAll('.etapa')]
-  if (!hero || !texto || !trilho) return
+  if (!hero || !trilho) return
 
-  const telaLarga = window.matchMedia('(min-width: 761px)')
   const alvo = { x: 0, y: 0, rolagem: window.scrollY }
   const atual = { ...alvo }
   let quadro = 0
@@ -30,8 +24,6 @@ function initParalaxe() {
         const dy = y * mouse * 0.7 + rolagem * rolar
         camada.style.transform = `translate(${x * mouse}px, ${dy}px)`
       })
-      texto.style.transform = telaLarga.matches ? `translateY(${rolagem * 0.1}px)` : ''
-      texto.style.opacity = telaLarga.matches ? Math.max(0, 1 - rolagem / 620) : ''
     }
 
     // Preenche o trilho até a linha de leitura, a 60% da altura da tela
@@ -113,7 +105,7 @@ function initEntradas() {
 }
 
 function initLuzDoMouse() {
-  document.querySelectorAll('.projeto, .contato').forEach(painel => {
+  document.querySelectorAll('.projeto, .contato, .hero-painel').forEach(painel => {
     painel.addEventListener('pointermove', evento => {
       const area = painel.getBoundingClientRect()
       painel.style.setProperty('--luz-x', `${evento.clientX - area.left}px`)
