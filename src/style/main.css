@@ -117,10 +117,6 @@
   animation: esteira 40s linear infinite;
 }
 
-.com-efeitos .tecnologias:hover ul {
-  animation-play-state: paused;
-}
-
 @keyframes esteira {
   to {
     transform: translateX(-100%);
