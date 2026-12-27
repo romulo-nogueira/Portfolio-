@@ -12,7 +12,9 @@ function initParalaxe() {
   const hero = document.querySelector('.hero')
   const texto = document.querySelector('.hero-text')
   const camadas = [...document.querySelectorAll('.avatar .camada')]
-  if (!hero || !texto) return
+  const trilho = document.querySelector('.etapas')
+  const etapas = [...document.querySelectorAll('.etapa')]
+  if (!hero || !texto || !trilho) return
 
   const telaLarga = window.matchMedia('(min-width: 761px)')
   const alvo = { x: 0, y: 0, rolagem: window.scrollY }
@@ -31,6 +33,16 @@ function initParalaxe() {
       texto.style.transform = telaLarga.matches ? `translateY(${rolagem * 0.1}px)` : ''
       texto.style.opacity = telaLarga.matches ? Math.max(0, 1 - rolagem / 620) : ''
     }
+
+    // Preenche o trilho até a linha de leitura, a 60% da altura da tela
+    const linha = window.innerHeight * 0.6
+    const area = trilho.getBoundingClientRect()
+    const progresso = Math.min(1, Math.max(0, (linha - area.top) / area.height))
+    trilho.style.setProperty('--progresso', progresso)
+    etapas.forEach(etapa => {
+      const chegou = etapa.offsetTop <= progresso * area.height && progresso > 0
+      etapa.classList.toggle('alcancada', chegou)
+    })
   }
 
   function passo() {
@@ -93,7 +105,7 @@ function initEntradas() {
   }, { rootMargin: '0px 0px -8% 0px' })
 
   document
-    .querySelectorAll('.pilares article, .card-repositorio, .footer-chamada')
+    .querySelectorAll('.na-pratica, .card-repositorio, .footer-chamada')
     .forEach(item => {
       item.classList.add('entrada')
       observador.observe(item)
