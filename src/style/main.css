@@ -273,7 +273,8 @@
 }
 
 /* Luz que segue o mouse dentro do painel */
-.projeto::before {
+.projeto::before,
+.contato::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -283,7 +284,8 @@
   transition: opacity 0.3s ease;
 }
 
-.projeto:hover::before {
+.projeto:hover::before,
+.contato:hover::before {
   opacity: 1;
 }
 
@@ -357,22 +359,22 @@
   background: var(--bg-alt);
 }
 
-.footer-principal {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: center;
-  gap: 80px;
-  padding-block: 104px;
+.footer-chamada {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px 48px;
+  padding-top: 104px;
 }
 
 .footer-chamada h2 {
-  font-size: clamp(2.5rem, 1.5rem + 3.6vw, 4.25rem);
+  font-size: clamp(2.5rem, 1.2rem + 4.8vw, 5rem);
   line-height: 1;
   letter-spacing: -0.04em;
 }
 
-.footer-chamada > p {
-  max-width: 34ch;
+.footer-chamada > div > p {
   margin-top: 20px;
   font-size: 1.125rem;
   color: var(--text-muted);
@@ -383,36 +385,79 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 32px;
 }
 
 #copiar-email {
   min-width: 166px;
 }
 
-.footer-contatos li + li {
-  border-top: 1px solid var(--border);
+.footer-contatos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding-block: 56px 88px;
 }
 
-.footer-contatos a {
+.contato {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 2px 24px;
-  padding-block: 18px;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background: var(--card);
   text-decoration: none;
-  transition: color 0.15s ease;
+  isolation: isolate;
+  transition: border-color 0.2s ease;
 }
 
-.footer-contatos span:first-child {
+.contato svg {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 40px;
+  transition: color 0.2s ease, transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.icone-marca {
+  fill: currentColor;
+}
+
+.icone-linha {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.contato-nome {
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.contato-detalhe {
+  margin-top: 2px;
+  font-size: 0.875rem;
   color: var(--text-muted);
+  overflow-wrap: anywhere;
 }
 
-.footer-contatos span:last-child {
-  font-weight: 500;
+.contato:hover {
+  border-color: var(--accent-text);
 }
 
-.footer-contatos a:hover,
+.contato:hover svg {
+  color: var(--accent-text);
+}
+
+.com-efeitos .contato:hover svg {
+  transform: translateY(-4px);
+}
+
 .footer-base a:hover {
   color: var(--accent-text);
 }
@@ -473,10 +518,13 @@
     margin: 28px 0 0 24px;
   }
 
-  .footer-principal {
-    grid-template-columns: 1fr;
-    gap: 48px;
-    padding-block: 72px 56px;
+  .footer-chamada {
+    padding-top: 72px;
+  }
+
+  .footer-contatos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-block: 48px 64px;
   }
 
   .secao-intro {
@@ -547,7 +595,30 @@
     height: 36px;
   }
 
+  .footer-acoes {
+    width: 100%;
+  }
+
   .footer-acoes .btn {
     flex: 1 1 160px;
+  }
+
+  .footer-contatos {
+    gap: 12px;
+  }
+
+  .contato {
+    padding: 18px;
+  }
+
+  .contato svg {
+    margin-bottom: 28px;
+  }
+}
+
+/* Em telas muito estreitas o detalhe não cabe sem quebrar palavras */
+@media (max-width: 374px) {
+  .contato-detalhe {
+    display: none;
   }
 }
