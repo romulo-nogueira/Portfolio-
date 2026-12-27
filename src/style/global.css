@@ -1,81 +1,142 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display+SC:wght@400;700;900&display=swap');
-
 :root {
-    color-scheme: dark;
-    --background: linear-gradient(135deg, #040405 0%, #0a0a12 100%);
-    --surface: rgba(8, 8, 14, 0.94);
-    --surface-strong: rgba(12, 12, 20, 0.9);
-    --surface-soft: rgba(255, 255, 255, 0.06);
-    --panel: rgba(8, 8, 14, 0.98);
-    --text: #f5f5ff;
-    --text-muted: #c8c8e5;
-    --text-soft: #d7d7ff;
-    --accent: #7B4AE2;
-    --accent-strong: #5b36c9;
-    --accent-soft: rgba(123, 74, 226, 0.18);
-    --border: rgba(255, 255, 255, 0.08);
-    --shadow: 0 40px 80px rgba(0, 0, 0, 0.25);
-    --shadow-soft: 0 24px 60px rgba(0, 0, 0, 0.16);
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-alt: #f6f6f9;
+  --text: #15151f;
+  --text-muted: #565669;
+  --accent: #5b45d7;
+  --accent-hover: #4837b4;
+  --accent-text: #5b45d7;
+  --border: #e2e2ea;
+  --border-strong: #c3c3d1;
+  --font-title: "Schibsted Grotesk", "Inter", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --radius: 8px;
 }
 
-.light-theme {
-    color-scheme: light;
-    --background: linear-gradient(135deg, #f1f5fb 0%, #eef2ff 100%);
-    --surface: rgba(255, 255, 255, 0.95);
-    --surface-strong: rgba(248, 250, 255, 0.95);
-    --surface-soft: rgba(91, 69, 215, 0.12);
-    --panel: rgba(255, 255, 255, 0.88);
-    --text: #111827;
-    --text-muted: #4b5563;
-    --text-soft: #6b7280;
-    --accent: #5b45d7;
-    --accent-strong: #4338ca;
-    --accent-soft: rgba(91, 69, 215, 0.18);
-    --border: rgba(15, 23, 42, 0.08);
-    --shadow: 0 40px 80px rgba(15, 23, 42, 0.08);
-    --shadow-soft: 0 24px 60px rgba(15, 23, 42, 0.08);
+.dark-theme {
+  color-scheme: dark;
+  --bg: #0f0f16;
+  --bg-alt: #16161f;
+  --text: #f1f1f6;
+  --text-muted: #a6a6b8;
+  --accent: #6a52e5;
+  --accent-hover: #7a64ec;
+  --accent-text: #a797ff;
+  --border: #292936;
+  --border-strong: #444457;
 }
 
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-html{
-    scroll-behavior: smooth;
-    min-width: 320px;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
 }
 
-body{
-    font-family: "Inter", sans-serif;
-    font-size: 16px;
-    line-height: 1.6;
-    color: var(--text);
-    background: var(--background);
-    min-height: 100vh;
-    transition: background 0.3s ease, color 0.3s ease;
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
 }
 
-h1, h2, h3, h4, h5, h6{
-    font-family: "Playfair Display SC", serif;
-    font-weight: 700;
-    line-height: 1.2;
+h1, h2, h3 {
+  font-family: var(--font-title);
+  line-height: 1.2;
+  text-wrap: balance;
 }
 
-img, svg, video, canvas{
-    max-width: 100%;
-    height: auto;
+h2 {
+  font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.125rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
 }
 
-button, input, textarea, select{
-    font: inherit;
+h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
 }
 
-.grid-container{
-    display: grid;
-    margin: 0 auto;
-    width: min(1900px, 100%);
-    padding: 0 20px;
-    height: auto;
+img, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(1120px, 100% - 40px);
+  margin-inline: auto;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: transparent;
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  border-color: var(--text);
+}
+
+.btn-small {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 0.9375rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
 }

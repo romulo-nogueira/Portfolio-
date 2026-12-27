@@ -2,12 +2,14 @@ function initAvatarFollowCursor() {
   const avatarBox = document.querySelector('.hero-avatar')
   const avatarImage = avatarBox?.querySelector('img')
 
-  if (!avatarBox || !avatarImage) {
+  const reduzirMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  if (!avatarBox || !avatarImage || reduzirMovimento) {
     return
   }
 
-  const maxRotation = 12
-  const maxTranslate = 10
+  const maxRotation = 4
+  const maxTranslate = 4
 
   avatarBox.addEventListener('mousemove', event => {
     const rect = avatarBox.getBoundingClientRect()

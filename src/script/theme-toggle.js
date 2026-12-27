@@ -6,7 +6,6 @@ function setTheme(theme) {
 
   const button = document.getElementById('theme-toggle')
   if (button) {
-    button.textContent = theme === 'light' ? '🌙' : '☀️'
     button.setAttribute(
       'aria-label',
       theme === 'light' ? 'Mudar para tema escuro' : 'Mudar para tema claro'
