@@ -105,25 +105,25 @@ function initEntradas() {
   }, { rootMargin: '0px 0px -8% 0px' })
 
   document
-    .querySelectorAll('.na-pratica, .card-repositorio, .footer-chamada')
+    .querySelectorAll('.na-pratica, .footer-chamada')
     .forEach(item => {
       item.classList.add('entrada')
       observador.observe(item)
     })
 }
 
-function initLuzNosCards() {
-  document.querySelectorAll('.card-repositorio').forEach(card => {
-    card.addEventListener('pointermove', evento => {
-      const area = card.getBoundingClientRect()
-      card.style.setProperty('--luz-x', `${evento.clientX - area.left}px`)
-      card.style.setProperty('--luz-y', `${evento.clientY - area.top}px`)
+function initLuzNosProjetos() {
+  document.querySelectorAll('.projeto').forEach(projeto => {
+    projeto.addEventListener('pointermove', evento => {
+      const area = projeto.getBoundingClientRect()
+      projeto.style.setProperty('--luz-x', `${evento.clientX - area.left}px`)
+      projeto.style.setProperty('--luz-y', `${evento.clientY - area.top}px`)
     })
   })
 }
 
 export default function initEfeitos() {
-  initLuzNosCards()
+  initLuzNosProjetos()
 
   // Quem pede menos movimento no sistema vê a página parada
   if (!document.documentElement.classList.contains('com-efeitos')) return

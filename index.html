@@ -90,7 +90,7 @@
         <div class="container secao-dividida">
           <div class="secao-intro">
             <h2 id="titulo-trabalho">Como eu trabalho</h2>
-            <p>Do problema ao sistema no ar, em quatro etapas. Os exemplos são de projetos meus, com código aberto no GitHub.</p>
+            <p>Do problema ao sistema no ar, em quatro etapas. Os exemplos são de projetos meus, que você vê logo abaixo.</p>
           </div>
           <ol class="etapas">
             <li class="etapa">
@@ -98,7 +98,7 @@
               <p>Começo por quem vai usar: como o trabalho é feito hoje, o que toma tempo e qual decisão o sistema precisa facilitar.</p>
               <div class="na-pratica">
                 <p><strong>Na prática:</strong> Uma planilha de atendimentos virou um painel web. O relatório é carregado uma vez e todo mundo vê os mesmos dados pelo link.</p>
-                <a href="https://github.com/romulo-nogueira/Dashboard-de-atendimento" target="_blank" rel="noopener">Dashboard de Atendimento</a>
+                <a href="#projeto-dashboard-atendimento">Dashboard de Atendimento</a>
               </div>
             </li>
             <li class="etapa">
@@ -106,7 +106,7 @@
               <p>Metas, cálculos e exceções são definidos antes da tela. O que muda com frequência vira configuração, não código.</p>
               <div class="na-pratica">
                 <p><strong>Na prática:</strong> Indicadores, pesos e metas do ranking são ajustados pelo próprio administrador, sem precisar de programador.</p>
-                <a href="https://github.com/romulo-nogueira/Suporte-League" target="_blank" rel="noopener">Suporte League</a>
+                <a href="#projeto-suporte-league">Suporte League</a>
               </div>
             </li>
             <li class="etapa">
@@ -114,7 +114,7 @@
               <p>Interface, API e banco de dados são construídos juntos, com controle de acesso e cuidado com os dados desde o início.</p>
               <div class="na-pratica">
                 <p><strong>Na prática:</strong> A API usa autenticação JWT e controla o acesso por usuário. A documentação fica em Swagger, pronta para testar.</p>
-                <a href="https://github.com/romulo-nogueira/Back-End-Gerenciador-de-tarefas" target="_blank" rel="noopener">API do Gerenciador de Tarefas</a>
+                <a href="#projeto-gerenciador-tarefas">API do Gerenciador de Tarefas</a>
               </div>
             </li>
             <li class="etapa">
@@ -122,7 +122,7 @@
               <p>A entrega inclui publicação, instruções de uso e um jeito simples de atualizar, para o sistema não depender de mim.</p>
               <div class="na-pratica">
                 <p><strong>Na prática:</strong> Sobe com Docker e HTTPS, e os dados são atualizados arrastando um arquivo para o painel.</p>
-                <a href="https://github.com/romulo-nogueira/Dashboard-de-atendimento" target="_blank" rel="noopener">Dashboard de Atendimento</a>
+                <a href="#projeto-dashboard-atendimento">Dashboard de Atendimento</a>
               </div>
             </li>
           </ol>
@@ -131,28 +131,45 @@
 
       <section id="repositorios" class="container repositorios">
         <h2>Projetos</h2>
-        <div class="cards-repositorios">
-          <article class="card-repositorio">
-            <h3>Meu Portfólio</h3>
-            <p>Site institucional em HTML, CSS e JavaScript.</p>
-            <a href="https://github.com/romulo-nogueira/Portfolio-" target="_blank" rel="noopener" aria-label="Ver Meu Portfólio no GitHub">Ver no GitHub</a>
+        <p class="repositorios-intro">Sistemas que construí para resolver problemas reais. As telas usam dados fictícios.</p>
+        <div class="projetos">
+          <article class="projeto" id="projeto-suporte-league">
+            <div class="projeto-texto">
+              <h3>Suporte League</h3>
+              <p>Ranking do time de suporte com pontos, níveis e missões. O administrador ajusta metas e pesos, e cada atendente acompanha a própria evolução.</p>
+              <p class="projeto-tecnologias"><span class="so-leitor">Tecnologias: </span>Node.js, JavaScript, MongoDB</p>
+              <a class="projeto-link" href="https://github.com/romulo-nogueira/Suporte-League" target="_blank" rel="noopener" aria-label="Ver o código do Suporte League no GitHub">Ver código no GitHub</a>
+            </div>
+            <img src="src/assetes/image/projetos/suporte-league.webp" width="1280" height="800" loading="lazy" alt="Pódio do ranking do Suporte League, com os três primeiros colocados e seus pontos" />
           </article>
-          <article class="card-repositorio">
-            <h3>App de Tarefas</h3>
-            <p>Gerenciador de tarefas com interface responsiva.</p>
-            <a href="https://github.com/romulo-nogueira/Front-End-Gerenciador-de-tarefas" target="_blank" rel="noopener" aria-label="Ver App de Tarefas no GitHub">Ver no GitHub</a>
+          <article class="projeto" id="projeto-volumetria">
+            <div class="projeto-texto">
+              <h3>Dashboard de Volumetria</h3>
+              <p>Análise do volume de atendimentos: horários de pico, dias fora do padrão, tamanho de equipe necessário e previsão de demanda.</p>
+              <p class="projeto-tecnologias"><span class="so-leitor">Tecnologias: </span>Python, Dash, Pandas, Plotly</p>
+              <a class="projeto-link" href="https://github.com/romulo-nogueira/Dashboard-de-volumetria" target="_blank" rel="noopener" aria-label="Ver o código do Dashboard de Volumetria no GitHub">Ver código no GitHub</a>
+            </div>
+            <img src="src/assetes/image/projetos/volumetria.webp" width="1280" height="800" loading="lazy" alt="Gráfico de atendimentos por dia no Dashboard de Volumetria, com um dia atípico em destaque" />
           </article>
-          <article class="card-repositorio">
-            <h3>Landing Page</h3>
-            <p>Layout moderno para apresentação de serviços.</p>
-            <a href="https://github.com/romulo-nogueira/Landing-Page-" target="_blank" rel="noopener" aria-label="Ver Landing Page no GitHub">Ver no GitHub</a>
+          <article class="projeto" id="projeto-dashboard-atendimento">
+            <div class="projeto-texto">
+              <h3>Dashboard de Atendimento</h3>
+              <p>A planilha mensal do suporte virou um painel web com banco de dados. Mostra volume, tempo médio, avaliações e principais motivos de contato.</p>
+              <p class="projeto-tecnologias"><span class="so-leitor">Tecnologias: </span>Node.js, SQLite, Docker</p>
+            </div>
+            <img src="src/assetes/image/projetos/dashboard-atendimento.webp" width="1280" height="800" loading="lazy" alt="Painel com volume e tempo médio de atendimento por dia e por canal" />
           </article>
-          <article class="card-repositorio">
-            <h3>Projeto Pessoal</h3>
-            <p>Estrutura inicial para projetos front-end.</p>
-            <a href="https://github.com/romulo-nogueira?tab=repositories" target="_blank" rel="noopener" aria-label="Ver Projeto Pessoal no GitHub">Ver no GitHub</a>
+          <article class="projeto" id="projeto-gerenciador-tarefas">
+            <div class="projeto-texto">
+              <h3>Gerenciador de Tarefas</h3>
+              <p>Organiza tarefas acadêmicas em lista ou quadro. A interface consome uma API própria, com login e tarefas separadas por usuário.</p>
+              <p class="projeto-tecnologias"><span class="so-leitor">Tecnologias: </span>JavaScript, Django REST Framework, JWT</p>
+              <a class="projeto-link" href="https://github.com/romulo-nogueira/Front-End-Gerenciador-de-tarefas" target="_blank" rel="noopener" aria-label="Ver o código do Gerenciador de Tarefas no GitHub">Ver código no GitHub</a>
+            </div>
+            <img src="src/assetes/image/projetos/gerenciador-tarefas.webp" width="1280" height="800" loading="lazy" alt="Quadro de tarefas acadêmicas com status de cada entrega" />
           </article>
         </div>
+        <a class="btn btn-secondary" href="https://github.com/romulo-nogueira?tab=repositories" target="_blank" rel="noopener">Ver todos os repositórios</a>
       </section>
     </main>
 
