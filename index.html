@@ -5,15 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Romulo Nogueira | Fullstack Developer</title>
     <meta name="description" content="Portfólio de Romulo Nogueira, Fullstack Developer & Software Engineer em São Luís, MA." />
+    <meta name="theme-color" content="#000000" />
     <script>
-      // Aplica o tema antes da primeira pintura para a página não piscar
-      (function () {
-        var salvo = null
-        try { salvo = localStorage.getItem('portfolio-tema') } catch (e) {}
-        var escuro = salvo !== 'light'
-        document.documentElement.classList.add(escuro ? 'dark-theme' : 'light-theme')
-        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('com-efeitos')
-      })()
+      // Liga os efeitos antes da primeira pintura, exceto para quem reduz animações
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('com-efeitos')
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -38,10 +33,6 @@
           <button id="download-cv" class="btn btn-secondary btn-small" type="button">Baixar CV</button>
         </nav>
 
-        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Alternar tema">
-          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" /></svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></svg>
-        </button>
 
         <button class="icon-btn mobile-menu-toggle" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false">
           <svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg>

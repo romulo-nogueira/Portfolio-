@@ -1,27 +1,4 @@
 :root {
-  color-scheme: light;
-  --bg: #ffffff;
-  --bg-alt: #f6f6f9;
-  --card: #ffffff;
-  --text: #15151f;
-  --text-muted: #565669;
-  --accent: #5b45d7;
-  --accent-hover: #4837b4;
-  --accent-text: #5b45d7;
-  --border: #e2e2ea;
-  --border-strong: #c3c3d1;
-  --luz: rgba(91, 69, 215, 0.1);
-  --av-luz-1: #ddd3ff;
-  --av-luz-2: #b7a2f7;
-  --av-camisa: #090e16;
-  --av-selo: #090e16;
-  --av-icone: #a896ff;
-  --font-title: "Schibsted Grotesk", "Inter", sans-serif;
-  --font-body: "Inter", system-ui, sans-serif;
-  --radius: 8px;
-}
-
-.dark-theme {
   color-scheme: dark;
   --bg: #000000;
   --bg-alt: #000000;
@@ -39,6 +16,9 @@
   --av-camisa: #1b1b22;
   --av-selo: #16161c;
   --av-icone: #a896ff;
+  --font-title: "Schibsted Grotesk", "Inter", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --radius: 8px;
 }
 
 * {

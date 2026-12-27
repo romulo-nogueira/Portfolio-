@@ -87,14 +87,11 @@
   stroke-linejoin: round;
 }
 
-.icon-sun,
-.dark-theme .icon-moon,
 .icon-close,
 .menu-open .icon-open {
   display: none;
 }
 
-.dark-theme .icon-sun,
 .menu-open .icon-close {
   display: block;
 }
