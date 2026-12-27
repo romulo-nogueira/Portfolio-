@@ -14,9 +14,7 @@ function initParalaxe() {
   const camadas = [...document.querySelectorAll('.avatar .camada')]
   const trilho = document.querySelector('.etapas')
   const etapas = [...document.querySelectorAll('.etapa')]
-  const nome = document.querySelector('.footer-nome')
-  const letras = nome?.querySelector('span')
-  if (!hero || !texto || !trilho || !letras) return
+  if (!hero || !texto || !trilho) return
 
   const telaLarga = window.matchMedia('(min-width: 761px)')
   const alvo = { x: 0, y: 0, rolagem: window.scrollY }
@@ -35,11 +33,6 @@ function initParalaxe() {
       texto.style.transform = telaLarga.matches ? `translateY(${rolagem * 0.1}px)` : ''
       texto.style.opacity = telaLarga.matches ? Math.max(0, 1 - rolagem / 620) : ''
     }
-
-    // O nome no rodapé sobe até o lugar nos últimos pixels da página
-    const falta = nome.getBoundingClientRect().bottom - window.innerHeight
-    const descida = Math.min(1, Math.max(0, falta / 420))
-    letras.style.transform = `translateY(${descida * 90}%)`
 
     // Preenche o trilho até a linha de leitura, a 60% da altura da tela
     const linha = window.innerHeight * 0.6
