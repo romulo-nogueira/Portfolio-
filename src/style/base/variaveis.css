@@ -21,6 +21,10 @@
   --font-title: "Schibsted Grotesk", "Inter", sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
 
+  /* Largura do conteúdo e respiro nas laterais */
+  --largura: 1520px;
+  --margem: clamp(20px, 5vw, 96px);
+
   --radius: 8px;
   --radius-painel: 16px;
   --curva: cubic-bezier(0.2, 0.7, 0.2, 1);

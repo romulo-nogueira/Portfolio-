@@ -9,7 +9,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px 32px;
-  padding-inline: max(20px, (100% - 1120px) / 2);
+  padding-inline: max(var(--margem), (100% - var(--largura)) / 2);
   font-family: var(--font-title);
   font-size: 1.5rem;
   font-weight: 700;

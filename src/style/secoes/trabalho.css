@@ -104,6 +104,21 @@
   padding-block: 4px;
 }
 
+/* Em telas largas, o exemplo fica ao lado da explicação */
+@media (min-width: 1500px) {
+  .etapa {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    column-gap: 48px;
+  }
+
+  .na-pratica {
+    grid-area: 1 / 2 / span 2;
+    margin-top: 0;
+  }
+}
+
 @media (max-width: 900px) {
   .trabalho-grade {
     grid-template-columns: 1fr;

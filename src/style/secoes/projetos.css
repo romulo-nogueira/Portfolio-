@@ -3,7 +3,7 @@
 }
 
 .repositorios-intro {
-  max-width: 52ch;
+  max-width: 60ch;
   margin-top: 12px;
   color: var(--text-muted);
 }
@@ -23,7 +23,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 40px;
+  padding: clamp(32px, 3vw, 56px);
 }
 
 .projeto h3 {
@@ -34,6 +34,7 @@
 
 .projeto-texto p {
   margin-top: 16px;
+  font-size: clamp(1rem, 0.75rem + 0.3vw, 1.125rem);
   color: var(--text-muted);
 }
 
@@ -61,6 +62,13 @@
   .com-efeitos .projeto {
     position: sticky;
     top: calc(96px + var(--ordem, 0) * 14px);
+  }
+
+  /* Em telas baixas, corta a base da imagem para o painel caber */
+  .projeto img {
+    max-height: calc(100vh - 200px);
+    object-fit: cover;
+    object-position: top;
   }
 
   .projeto:nth-child(2) { --ordem: 1; }

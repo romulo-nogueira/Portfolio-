@@ -1,7 +1,7 @@
 .avatar {
   display: block;
   width: 100%;
-  max-width: 480px;
+  max-width: clamp(480px, 34vw, 620px);
   margin-inline: auto;
   overflow: visible;
 }

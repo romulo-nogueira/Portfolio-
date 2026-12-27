@@ -63,7 +63,7 @@ button {
 }
 
 .container {
-  width: min(1120px, 100% - 40px);
+  width: min(var(--largura), 100% - 2 * var(--margem));
   margin-inline: auto;
 }
 
