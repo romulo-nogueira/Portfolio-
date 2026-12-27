@@ -3,191 +3,150 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portifólio</title>
+    <title>Romulo Nogueira | Fullstack Developer</title>
+    <meta name="description" content="Portfólio de Romulo Nogueira, Fullstack Developer & Software Engineer em São Luís, MA." />
+    <script>
+      // Aplica o tema antes da primeira pintura para a página não piscar
+      (function () {
+        var salvo = null
+        try { salvo = localStorage.getItem('portfolio-theme') } catch (e) {}
+        var escuro = salvo ? salvo === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.classList.add(escuro ? 'dark-theme' : 'light-theme')
+      })()
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Schibsted+Grotesk:wght@600;700&display=swap" />
     <link rel="stylesheet" href="src/style/style.css" />
-    <script type="module" src="src/script/script.js" defer></script>
-    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+    <script type="module" src="src/script/script.js"></script>
   </head>
   <body>
-    <header class="header-container grid-container">
-      <div class="logo">
-        <img src="src/assetes/image/logoSF3.png" alt="Logo Romulo Nogueira" />
-        <div class="logo-text">
-          <h2>Romulo Nogueira</h2>
-          <span>Fullstack Developer & Software Engineer</span>
-        </div>
+    <header class="header-container">
+      <div class="container header-inner">
+        <a class="logo" href="#inicio">
+          <img src="src/assetes/image/logo-rn-branco.png" width="40" height="40" alt="" />
+          <span>Romulo Nogueira</span>
+        </a>
+
+        <nav class="header-navegacao" id="menu" aria-label="Principal">
+          <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#repositorios">Projetos</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+          <button id="download-cv" class="btn btn-secondary btn-small" type="button">Baixar CV</button>
+        </nav>
+
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Alternar tema">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" /></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></svg>
+        </button>
+
+        <button class="icon-btn mobile-menu-toggle" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false">
+          <svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
       </div>
-
-      <nav class="header-navegacao">
-        <ul>
-          <li><a href="#inicio">Inicio</a></li>
-          <li><a href="#projetos">Projetos</a></li>
-          <li><a href="#experiencia">Experiencia</a></li>
-          <li><a href="#contato">Contatos</a></li>
-        </ul>
-      </nav>
-
-      <button class="mobile-menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Alternar tema">🌙</button>
-      <button id="download-cv" class="cta-btn" type="button">Baixar CV</button>
     </header>
-    <main id="inicio" class="container-main grid-container">
-      <div class="hero">
+
+    <main>
+      <section id="inicio" class="container hero">
         <div class="hero-text">
-          <span>Fullstack Developer & Software Engineer</span>
+          <p class="hero-role">Fullstack Developer & Software Engineer</p>
           <h1>Transformando visão de negócio em tecnologia de alta performance.</h1>
-          <p>Sou Romulo Nogueira e transformo ideias em sites modernos e responsivos, com foco em usabilidade e performance.</p>
+          <p class="hero-lead">Sou Romulo Nogueira e transformo ideias em sites modernos e responsivos, com foco em usabilidade e performance.</p>
 
           <div class="hero-actions">
-            <a class="btn-primary" href="#repositorios">Ver Projetos</a>
-            <button class="btn-secondary" id="botao-zap" type="button">Fale comigo</button>
+            <a class="btn btn-primary" href="#repositorios">Ver projetos</a>
+            <a class="btn btn-secondary" href="https://wa.me/5598982759806" target="_blank" rel="noopener">Fale comigo</a>
           </div>
-
-          <div class="hero-stats">
-            <div class="stat">
-              <strong>12+</strong>
-              <span>Projetos entregues</span>
-            </div>
-            <div class="stat">
-              <strong>3</strong>
-              <span>Anos de experiência</span>
-            </div>
-            <div class="stat">
-              <strong>8</strong>
-              <span>Clientes satisfeitos</span>
-            </div>
-          </div>
-
-          <!-- <div class="hero-social">
-            <a href="https://www.linkedin.com/in/r%C3%B4mulo-nogueira-aabba93b0/" target="_blank"><img src="src/assetes/image/image-main/linkedin.png"  alt="LinkedIn" /></a>
-            <a href="https://www.instagram.com/_romulonogueira/" target="_blank"><img src="src/assetes/image/image-main/instagram (1).png" alt="Instagram" /></a>
-            <a href="https://github.com/romulo-nogueira" target="_blank"><img src="src/assetes/image/image-main/github (1).png" alt="GitHub" /></a>
-            <a href="mailto:romulonogueira1607@gmail.com" target="_blank"><img src="src/assetes/image/image-main/gmail (2).png" alt="E-mail" /></a>
-          </div> -->
         </div>
 
         <div class="hero-avatar">
-          <img src="src/assetes/image/image-main/AvatarAndIcons.svg" alt="Avatar de Romulo Nogueira" />
+          <img src="src/assetes/image/image-main/AvatarAndIcons.svg" width="656" height="650" alt="Avatar de Romulo Nogueira" />
         </div>
-      </div>
 
-      <div class="hero-card-group">
-        <article class="hero-card">
-          <h3>Arquitetura Estratégica</h3>
-          <p>Layouts com estética moderna e foco na comunicação da sua marca.</p>
-        </article>
-        <article class="hero-card">
-          <h3>Desenvolvimento responsivo</h3>
-          <p>Experiência fluida em desktop, tablet e celular.</p>
-        </article>
-        <article class="hero-card">
-          <h3>Código Sustentável e Ágil</h3>
-          <p>Projetos organizados, com código limpo e qualidade desde a primeira entrega.</p>
-        </article>
-      </div>
-    </main>
+        <dl class="hero-stats">
+          <div class="stat"><dt>Projetos entregues</dt><dd>12+</dd></div>
+          <div class="stat"><dt>Anos de experiência</dt><dd>3</dd></div>
+          <div class="stat"><dt>Clientes satisfeitos</dt><dd>8</dd></div>
+        </dl>
+      </section>
 
-
-    <!-- INICIO DA SECTION DE PROJETOS FRONT-END -->
-    <!-- <section id="projetos" class="container-projetos grid-container">
-      <div class="projetos">
-        <h2>Projetos Front-End</h2>
-
-        <div class="cards-projetos">
-          
+      <section class="faixa" aria-labelledby="titulo-trabalho">
+        <div class="container secao-dividida">
+          <h2 id="titulo-trabalho">Como eu trabalho</h2>
+          <div class="pilares">
+            <article>
+              <h3>Arquitetura estratégica</h3>
+              <p>Layouts com estética moderna e foco na comunicação da sua marca.</p>
+            </article>
+            <article>
+              <h3>Desenvolvimento responsivo</h3>
+              <p>Experiência fluida em desktop, tablet e celular.</p>
+            </article>
+            <article>
+              <h3>Código sustentável e ágil</h3>
+              <p>Projetos organizados, com código limpo e qualidade desde a primeira entrega.</p>
+            </article>
+          </div>
         </div>
-        <div class="cards-projetos">
-          
-        </div>
-        <div class="cards-projetos">
-          
-        </div>
-        <div class="cards-projetos">
-          
-        </div>
-      </div>
-    </section> -->
+      </section>
 
-    <!-- FIM DA SECTION DE PROJETOS FRONT-END -->
-
-    <section id="repositorios" class="container-repositorios grid-container">
-      <div class="repositorios">
-        <h2>Repositórios</h2>
+      <section id="repositorios" class="container repositorios">
+        <h2>Projetos</h2>
         <div class="cards-repositorios">
           <article class="card-repositorio">
-            <h3>Meu Portfolio</h3>
+            <h3>Meu Portfólio</h3>
             <p>Site institucional em HTML, CSS e JavaScript.</p>
-            <a href="#">Ver no GitHub</a>
+            <a href="https://github.com/romulo-nogueira/Portfolio-" target="_blank" rel="noopener" aria-label="Ver Meu Portfólio no GitHub">Ver no GitHub</a>
           </article>
           <article class="card-repositorio">
             <h3>App de Tarefas</h3>
             <p>Gerenciador de tarefas com interface responsiva.</p>
-            <a href="#">Ver no GitHub</a>
+            <a href="https://github.com/romulo-nogueira/Front-End-Gerenciador-de-tarefas" target="_blank" rel="noopener" aria-label="Ver App de Tarefas no GitHub">Ver no GitHub</a>
           </article>
           <article class="card-repositorio">
             <h3>Landing Page</h3>
             <p>Layout moderno para apresentação de serviços.</p>
-            <a href="#">Ver no GitHub</a>
+            <a href="https://github.com/romulo-nogueira/Landing-Page-" target="_blank" rel="noopener" aria-label="Ver Landing Page no GitHub">Ver no GitHub</a>
           </article>
           <article class="card-repositorio">
             <h3>Projeto Pessoal</h3>
             <p>Estrutura inicial para projetos front-end.</p>
-            <a href="#">Ver no GitHub</a>
+            <a href="https://github.com/romulo-nogueira?tab=repositories" target="_blank" rel="noopener" aria-label="Ver Projeto Pessoal no GitHub">Ver no GitHub</a>
           </article>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
     <footer class="site-footer" id="contato">
-      <div class="footer-container">
-        <div class="footer-brand">
-          <img src="src/assetes/image/logoSF3.png" alt="Logo Romulo Nogueira" />
-          <div>
-            <h3>Romulo Nogueira</h3>
-            <p>Fullstack Developer & Software Engineer dedicado a criar interfaces elegantes, rápidas e de alto impacto.</p>
+      <div class="container">
+        <div class="footer-principal">
+          <div class="footer-chamada">
+            <h2>Vamos conversar?</h2>
+            <p>São Luís, MA</p>
           </div>
-        </div>
 
-        <div class="footer-links">
-          <div class="footer-menu">
-            <h4>Links úteis</h4>
+          <div>
+            <h3>Contato</h3>
             <ul>
-              <li><a href="#inicio">Início</a></li>
-              <li><a href="#projetos">Projetos</a></li>
-              <li><a href="#repositorios">Repositórios</a></li>
+              <li><a href="mailto:contato@romulonogueira.com">contato@romulonogueira.com</a></li>
+              <li><a href="https://wa.me/5598982759806" target="_blank" rel="noopener">+55 98 98275-9806</a></li>
             </ul>
           </div>
 
-          <div class="footer-contact">
-            <h4>Contato</h4>
-            <p>Email: <a href="mailto:contato@romulonogueira.com">contato@romulonogueira.com</a></p>
-            <p>WhatsApp: <a href="https://wa.me/5598982759806" target="_blank">+55 98 98275-9806</a></p>
-            <p>Localização: São Luís, MA</p>
+          <div>
+            <h3>Redes</h3>
+            <ul>
+              <li><a href="https://www.linkedin.com/in/r%C3%B4mulo-nogueira-aabba93b0/" target="_blank" rel="noopener">LinkedIn</a></li>
+              <li><a href="https://github.com/romulo-nogueira" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://www.instagram.com/_romulonogueira/" target="_blank" rel="noopener">Instagram</a></li>
+              <li><a href="mailto:romulonogueira1607@gmail.com">Gmail</a></li>
+            </ul>
           </div>
         </div>
-
-        <div class="hero-social">
-          <H3>Minhas Redes Sociais</H3>
-            <a href="https://www.linkedin.com/in/r%C3%B4mulo-nogueira-aabba93b0/" target="_blank"><img src="src/assetes/image/image-main/linkedin.png"  alt="LinkedIn" /></a>
-            <a href="https://www.instagram.com/_romulonogueira/" target="_blank"><img src="src/assetes/image/image-main/instagram (1).png" alt="Instagram" /></a>
-            <a href="https://github.com/romulo-nogueira" target="_blank"><img src="src/assetes/image/image-main/github (1).png" alt="GitHub" /></a>
-            <a href="mailto:romulonogueira1607@gmail.com" target="_blank"><img src="src/assetes/image/image-main/gmail (2).png" alt="E-mail" /></a>
-          </div>
-        <!-- <div class="footer-social">
-          <a href="#" aria-label="LinkedIn">LinkedIn</a>
-          <a href="#" aria-label="Instagram">Instagram</a>
-          <a href="#" aria-label="GitHub">GitHub</a>
-        </div> -->
-      </div>
-
-      <div class="footer-base">
-        <p>Feito com cuidado, design moderno e foco em resultados reais.</p>
-        <p>&copy; 2026 Romulo Nogueira. Todos os direitos reservados.</p>
+        <p class="footer-base">&copy; 2026 Romulo Nogueira. Todos os direitos reservados.</p>
       </div>
     </footer>
   </body>
