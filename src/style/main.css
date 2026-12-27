@@ -608,11 +608,15 @@
   }
 
   .contato {
-    padding: 18px;
+    padding: 18px 16px;
   }
 
   .contato svg {
     margin-bottom: 28px;
+  }
+
+  .contato-detalhe {
+    font-size: 0.8125rem;
   }
 }
 
