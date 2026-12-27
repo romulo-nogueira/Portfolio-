@@ -1,38 +1,32 @@
-const themeStorageKey = 'portfolio-theme'
+const themeStorageKey = 'portfolio-tema'
+const raiz = document.documentElement
 
-function setTheme(theme) {
-  document.documentElement.classList.toggle('light-theme', theme === 'light')
-  document.documentElement.classList.toggle('dark-theme', theme === 'dark')
-
-  const button = document.getElementById('theme-toggle')
-  if (button) {
-    button.setAttribute(
-      'aria-label',
-      theme === 'light' ? 'Mudar para tema escuro' : 'Mudar para tema claro'
-    )
-  }
-
-  localStorage.setItem(themeStorageKey, theme)
+function atualizarBotao(botao) {
+  const escuro = raiz.classList.contains('dark-theme')
+  botao.setAttribute(
+    'aria-label',
+    escuro ? 'Mudar para tema claro' : 'Mudar para tema escuro'
+  )
 }
 
+// O tema inicial é aplicado no <head>; aqui só tratamos a troca
 function initThemeToggle() {
-  const toggleButton = document.getElementById('theme-toggle')
-  if (!toggleButton) {
+  const botao = document.getElementById('theme-toggle')
+  if (!botao) {
     return
   }
 
-  const savedTheme = localStorage.getItem(themeStorageKey)
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-  const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light')
+  atualizarBotao(botao)
 
-  setTheme(initialTheme)
-
-  toggleButton.addEventListener('click', () => {
-    const currentTheme = document.documentElement.classList.contains('light-theme')
-      ? 'light'
-      : 'dark'
-    const nextTheme = currentTheme === 'light' ? 'dark' : 'light'
-    setTheme(nextTheme)
+  botao.addEventListener('click', () => {
+    const escuro = raiz.classList.toggle('dark-theme')
+    raiz.classList.toggle('light-theme', !escuro)
+    atualizarBotao(botao)
+    try {
+      localStorage.setItem(themeStorageKey, escuro ? 'dark' : 'light')
+    } catch (erro) {
+      // Sem armazenamento, a escolha vale só nesta visita
+    }
   })
 }
 

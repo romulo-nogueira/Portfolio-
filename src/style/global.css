@@ -2,6 +2,7 @@
   color-scheme: light;
   --bg: #ffffff;
   --bg-alt: #f6f6f9;
+  --card: #ffffff;
   --text: #15151f;
   --text-muted: #565669;
   --accent: #5b45d7;
@@ -9,6 +10,12 @@
   --accent-text: #5b45d7;
   --border: #e2e2ea;
   --border-strong: #c3c3d1;
+  --luz: rgba(91, 69, 215, 0.1);
+  --av-luz-1: #ddd3ff;
+  --av-luz-2: #b7a2f7;
+  --av-camisa: #090e16;
+  --av-selo: #090e16;
+  --av-icone: #a896ff;
   --font-title: "Schibsted Grotesk", "Inter", sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
   --radius: 8px;
@@ -16,15 +23,22 @@
 
 .dark-theme {
   color-scheme: dark;
-  --bg: #0f0f16;
-  --bg-alt: #16161f;
-  --text: #f1f1f6;
-  --text-muted: #a6a6b8;
-  --accent: #6a52e5;
-  --accent-hover: #7a64ec;
-  --accent-text: #a797ff;
-  --border: #292936;
-  --border-strong: #444457;
+  --bg: #000000;
+  --bg-alt: #000000;
+  --card: #0a0a0c;
+  --text: #f5f5f7;
+  --text-muted: #9c9ca8;
+  --accent: #6a4df0;
+  --accent-hover: #7c62f5;
+  --accent-text: #a896ff;
+  --border: #1f1f24;
+  --border-strong: #3a3a42;
+  --luz: rgba(124, 98, 245, 0.22);
+  --av-luz-1: #8f74ff;
+  --av-luz-2: #3a1fb0;
+  --av-camisa: #1b1b22;
+  --av-selo: #16161c;
+  --av-icone: #a896ff;
 }
 
 * {
@@ -39,6 +53,7 @@ html {
 }
 
 body {
+  overflow-x: clip;
   font-family: var(--font-body);
   font-size: 1rem;
   line-height: 1.6;
